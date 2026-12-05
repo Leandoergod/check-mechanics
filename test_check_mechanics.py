@@ -660,6 +660,12 @@ def main():
                                           if k.startswith("W_") and isinstance(v, str)))
     check("budget files use their own prefix", os.path.basename(cm.budget_path("s", cm.SHARED)).startswith(
         "check-mechanics-budget-s."))
+    check("budgets are fixed: shared 8, own 5 or 3",
+          cm.MAX_SHARED == 8 and cm.BUDGETS == {
+              cm.HTTP_WRITE_STATUS: 5, cm.GREP_TOOL_GITIGNORE: 5, cm.FIXED_STRING_CASE: 5,
+              cm.FIND_MSYS_TO_PYTHON: 5, cm.STATUS_AFTER_PIPE: 5, cm.ENCODING_CRASH_OUTPUT: 3,
+              cm.STATUS_AFTER_SUBSTITUTION: 3, cm.EMPTY_DIFF_SIDE: 3, cm.GREP_O_BACKTRACKING: 3},
+          (cm.MAX_SHARED, cm.BUDGETS))
     rc, o, e = run_cli("--cmd", "grep -c foo f.md | head -3 && echo done")
     check("--cmd: a firing command -> code 1 and the rule name", rc == 1 and o.startswith(cm.PIPE_EXIT_CODE + ":"),
           (rc, o[:100]))
