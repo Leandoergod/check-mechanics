@@ -1,0 +1,3 @@
+Traceback (most recent call last):
+  File "report.py", line 3, in <module>
+UnicodeEncodeError: 'charmap' codec can't encode character '→' in position 0: character maps to <undefined>

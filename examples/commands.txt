@@ -1,0 +1,25 @@
+# Checks whose own result may be unreliable - one command per line, a comment above each.
+# Try any of them:  python check_mechanics.py --cmd "<line>"
+#
+# pipe-exit-code: the chain reads the exit code of head, not of grep
+grep -c foo f.md | head -3 && echo done
+# non-ascii-grep: the accented letter may not match through the console code page
+grep -c "café" menu.txt
+# unmeasured-fallback: the fallback prints a claim that nobody measured
+test -f report.txt || echo "no report yet"
+# msys-path-python-c: native python cannot open a /c/... path
+python -c "print(open('/c/Users/me/notes.md').read())"
+# http-write-status: a 2xx answer does not mean the field was applied
+curl -X PATCH https://api.example.com/items/1 -d @item.json
+# fixed-string-case: -F is case-sensitive, "0 matches" may only mean another case
+grep -cF "Ready" status.md
+# find-msys-to-python: find prints /c/... paths that native python cannot open
+find . -name "*.md" | xargs python count.py
+# status-after-pipe: $? here is the code of tail
+python check.py | tail -1; echo "rc=$?"
+# status-after-substitution: $? here is the code of the substitution
+false; echo "$(date) exit=$?"
+# empty-diff-side: cut needs a one-byte delimiter, both sides come out empty
+diff <(cut -d'·' -f1 a.txt) <(cut -d'·' -f1 b.txt)
+# grep-o-backtracking: a bounded repeat with -o can hang on a long line
+grep -oE '.{0,200}needle.{0,200}' big.jsonl
