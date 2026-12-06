@@ -101,6 +101,8 @@ def main():
     E = "\U0001F3AC"  # an emoji
     check("pipe-exit-code: grep | head inside an && chain",
           shared4('grep -c foo f.md | head -3 && echo done') == {cm.PIPE_EXIT_CODE})
+    check("pipe-exit-code: grep | head inside an || chain",
+          shared4('grep -c foo f.md | head -3 || exit 1') == {cm.PIPE_EXIT_CODE})
     check("non-ascii-grep: emoji in the grep pattern", shared4('grep -c "%s klip" file.md' % E) == {cm.NON_ASCII_GREP})
     check("non-ascii-grep: accented letter in the grep segment", shared4('grep "café" f.md') == {cm.NON_ASCII_GREP})
     check("unmeasured-fallback: || echo prints an outcome claim",
@@ -120,6 +122,8 @@ def main():
     check("silent: grep -c over a .py file with an MSYS path",
           shared4('grep -c "def test_" "/c/Users/x/test-check.py"') == set())
     check("silent: wc -c over a .py file with an MSYS path", shared4('wc -c "/c/Users/x/file.py"') == set())
+    check("silent: python script with an MSYS path argument (not python -c)",
+          shared4('python scan.py "/c/Users/x/f.md"') == set())
     check("msys-path-python-c: python -c in a later pipeline segment",
           shared4('cat x | python -c "open(\'/c/Users/x/f.md\')"') == {cm.MSYS_PATH_PYTHON_C})
     check("silent: ls -la", shared4('ls -la work/') == set())
@@ -689,6 +693,8 @@ def main():
         check("--cmd true --stdout <crash file> -> code 1", rc == 1 and cm.ENCODING_CRASH_OUTPUT in o, (rc, o[:100]))
         rc, o, e = run_cli("--cmd", "true", "--stderr", os.path.join(tmpf, "missing.txt"))
         check("--stderr with a missing file -> code 2", rc == 2, rc)
+        rc, o, e = run_cli("--hook", "--stdout", out_file)
+        check("--hook with --stdout -> code 2", rc == 2, rc)
     finally:
         shutil.rmtree(tmpf, ignore_errors=True)
     with open(os.path.join(EXAMPLES, "commands.txt"), encoding="utf-8") as fh:
