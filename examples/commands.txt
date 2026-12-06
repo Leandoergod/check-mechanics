@@ -13,8 +13,8 @@ python -c "print(open('/c/Users/me/notes.md').read())"
 curl -X PATCH https://api.example.com/items/1 -d @item.json
 # fixed-string-case: -F is case-sensitive, "0 matches" may only mean another case
 grep -cF "Ready" status.md
-# find-msys-to-python: find prints /c/... paths that native python cannot open
-find . -name "*.md" | xargs python count.py
+# find-msys-to-python: find prints /c/... paths that native python reads from stdin and cannot open
+find /c/notes -name "*.md" | python count.py
 # status-after-pipe: $? here is the code of tail
 python check.py | tail -1; echo "rc=$?"
 # status-after-substitution: $? here is the code of the substitution
