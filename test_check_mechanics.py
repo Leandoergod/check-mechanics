@@ -660,7 +660,7 @@ def main():
                                           if k.startswith("W_") and isinstance(v, str)))
     check("budget files use their own prefix", os.path.basename(cm.budget_path("s", cm.SHARED)).startswith(
         "check-mechanics-budget-s."))
-    check("budgets are fixed: shared 8, own 5 or 3",
+    check("budgets are pinned: shared 8, own 5 or 3",
           cm.MAX_SHARED == 8 and cm.BUDGETS == {
               cm.HTTP_WRITE_STATUS: 5, cm.GREP_TOOL_GITIGNORE: 5, cm.FIXED_STRING_CASE: 5,
               cm.FIND_MSYS_TO_PYTHON: 5, cm.STATUS_AFTER_PIPE: 5, cm.ENCODING_CRASH_OUTPUT: 3,
