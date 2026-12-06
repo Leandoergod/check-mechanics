@@ -50,8 +50,8 @@ The hook reads the PostToolUse event from stdin. For a Bash call it runs the cor
 and its output; for a Grep call it runs `grep-tool-gitignore`. It answers with
 `hookSpecificOutput.additionalContext`, a string that Claude Code adds to the context alongside the
 tool result, and with nothing else: it never blocks, and any failure ends in a silent exit 0
-(fail-open). Each rule has a budget of warnings per session (see Limits), so a noisy rule does not
-silence the others.
+(fail-open). Warnings have budgets per session (see Limits): four rules share one budget and every
+other rule has its own, so a noisy rule does not silence the rules outside its budget.
 
 ## Example output
 
@@ -110,6 +110,30 @@ same defect told twice (the hook brings it back once the budget of `pipe-exit-co
 | `grep-o-backtracking` | `grep -o` with a bounded repeat `{m,N}`, N >= 30: in our measurement with GNU grep 3.0 on one line of 100 KB, `grep -oE '.{0,200}needle.{0,200}'` took 3.9 s against 0.04 s for `grep -c needle` | `grep -oE '.{0,200}needle.{0,200}' big.jsonl` |
 | `grep-tool-gitignore` (hook only) | the Grep tool of Claude Code searched a directory that holds gitignored files: in our probe (Claude Code 2.1.337, ripgrep 14.1.1) a match in a gitignored file was reported neither by the Grep tool nor by `rg` without `--no-ignore`; the hint suggests `git check-ignore -v <path>`, which prints the exclude pattern together with the path | a Grep tool call over a directory |
 
+## How it differs
+
+A GitHub code search on 2026-12-05 for `"PostToolUse" "additionalContext" "PIPESTATUS"` returned
+187 files in 139 repositories. Among the projects that this and other searches turned up, six check
+the same subject; five of them share only one class with the rules here: the exit code of a pipeline
+(`$?` after a pipe, `PIPESTATUS`). Of the 13 rules here, two are covered by the analyzers found; for
+the other eleven we found no rule in the code and texts we read.
+What this tool does well, and where it is weaker, by its own code:
+
+- Good: rules beyond the exit code of a pipeline: a non-ASCII search pattern, MSYS paths that reach
+  native Python, the status of an HTTP write, an encoding crash in the output, the Grep tool over
+  gitignored files, an empty side of `diff`, a slow `grep -o`, an unmeasured fallback.
+- Good: one core, two entries: a command line with exit codes 0, 1 and 2 for any shell or script,
+  and a Claude Code hook.
+- Good: it never blocks and never runs the command; the hook is fail-open.
+- Good: it attests itself: 83 hand-written mutants, all caught (see Self-attestation).
+- Weaker: it only warns; nothing is blocked or fixed.
+- Weaker: the rules are hand-written regular expressions over the text of a command, not a shell
+  parser.
+- Weaker: no rules specific to zsh.
+- Weaker: no catalogue of traps behind the rules: each warning explains itself, nothing more.
+- Weaker: built and tested on Windows with Git for Windows; several rules (MSYS paths, console code
+  pages) matter mostly there.
+
 ## Limits
 
 - The rules read the text of a command. A check hidden in a script file is not seen, and the rules
@@ -134,8 +158,8 @@ same defect told twice (the hook brings it back once the budget of `pipe-exit-co
   missed.
 - `unmeasured-fallback`: the words that make a fallback honest are English only (`fail`, `miss`); a
   fallback in another language that says "check failed" still fires.
-- `grep-tool-gitignore` fires on an ignored directory passed explicitly (its files are visible) and
-  on build artefacts as the only ignored content. It runs `git ls-files -oi --exclude-standard
+- `grep-tool-gitignore` fires on an ignored directory passed explicitly, where the hint may be
+  needless, and on build artefacts as the only ignored content. It runs `git ls-files -oi --exclude-standard
   --directory` in the directory with a 2 s timeout; a missing git, a directory outside a repository
   or a timeout mean silence.
 - Budgets of the hook per session: 8 shared by `pipe-exit-code`, `non-ascii-grep`,
@@ -145,29 +169,6 @@ same defect told twice (the hook brings it back once the budget of `pipe-exit-co
   The counters are files in the OS temp folder (`tempfile.gettempdir()`) named with the prefix
   `check-mechanics-budget-`, and the hook never deletes them.
 - Built and tested on Windows with Git for Windows, on Python 3.14 only.
-
-## How it differs
-
-A GitHub code search on 2026-12-05 for `"PostToolUse" "additionalContext" "PIPESTATUS"` returned
-187 files in 139 repositories. Among the projects that this and other searches turned up, six check
-the same subject; five of them cover only the exit code of a pipeline (`$?` after a pipe,
-`PIPESTATUS`). Of the 13 rules here, two are covered by the analyzers found, eleven by none of them.
-What this tool does well, and where it is weaker, by its own code:
-
-- Good: rules beyond the exit code of a pipeline: a non-ASCII search pattern, MSYS paths that reach
-  native Python, the status of an HTTP write, an encoding crash in the output, the Grep tool over
-  gitignored files, an empty side of `diff`, a slow `grep -o`, an unmeasured fallback.
-- Good: one core, two entries: a command line with exit codes 0, 1 and 2 for any shell or script,
-  and a Claude Code hook.
-- Good: it never blocks and never runs the command; the hook is fail-open.
-- Good: it attests itself: 83 hand-written mutants, all caught (see Self-attestation).
-- Weaker: it only warns; nothing is blocked or fixed.
-- Weaker: the rules are hand-written regular expressions over the text of a command, not a shell
-  parser.
-- Weaker: no rules specific to zsh.
-- Weaker: no catalogue of traps behind the rules: each warning explains itself, nothing more.
-- Weaker: built and tested on Windows with Git for Windows; several rules (MSYS paths, console code
-  pages) matter mostly there.
 
 ## Self-attestation
 
