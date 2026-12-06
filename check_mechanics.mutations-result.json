@@ -1,0 +1,1155 @@
+{
+  "schema": "mutate-check/2",
+  "generated_utc": "2026-12-06T11:07:25+00:00",
+  "script": "check_mechanics.py",
+  "battery": "test_check_mechanics.py",
+  "mutations_file": "check_mechanics.mutations.json",
+  "only": null,
+  "timeout": 120,
+  "baseline_ok": true,
+  "baseline_rc": 0,
+  "baseline_note": null,
+  "baseline_speaks": true,
+  "verdict_code": 0,
+  "outcomes_vocabulary": [
+    "COVERED",
+    "HOLE",
+    "NOT COUNTED (crash)",
+    "NOT COUNTED (no start)",
+    "SKIPPED (anchor)"
+  ],
+  "counts": {
+    "COVERED": 83,
+    "NOT COUNTED (crash)": 0,
+    "NOT COUNTED (no start)": 0,
+    "HOLE": 0,
+    "SKIPPED (anchor)": 0
+  },
+  "rows": [
+    {
+      "name": "status-after-pipe-drop-pipestatus-exemption",
+      "outcome": "COVERED",
+      "cases": [
+        "silent status-after-pipe: PIPESTATUS in the same command",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "status-after-substitution-drop-order-condition",
+      "outcome": "COVERED",
+      "cases": [
+        "silent status-after-substitution: $? before $(...)",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "encoding-crash-output-drop-line-start-anchor",
+      "outcome": "COVERED",
+      "cases": [
+        "silent encoding-crash-output: error name not at line start (except)",
+        "silent encoding-crash-output: indented commit message in git show",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-status-after-pipe-ignores-given-pipe-exit-code",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: same command - status-after-pipe suppressed by pipe-exit-code",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "status-after-pipe-drop-head-branch",
+      "outcome": "COVERED",
+      "cases": [
+        "status-after-pipe: head branch",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cut-delimiter-non-ascii-test-never-true",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side cut form fires: cut -d· attached",
+        "empty-diff-side cut form fires: cut -d '·' quoted after a space",
+        "empty-diff-side cut form fires: cut --delimiter=\"→\"",
+        "empty-diff-side cut form fires: cut inside <( )",
+        "empty-diff-side cut form fires: cut after cd ;",
+        "empty-diff-side cut form fires: cut in a pipeline after grep",
+        "empty-diff-side: both forms in one command -> 2 warnings",
+        "hook: empty-diff-side fires 3 times in a row",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "TOTAL: 264/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "diff-sides-drop-line-count-exemption",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side diff form silent: diff <( ) with wc -l",
+        "empty-diff-side diff form silent: diff <( ) with grep -c",
+        "empty-diff-side diff form silent: diff <( ) with grep -nc in a cluster",
+        "empty-diff-side diff form silent: diff <( ) with --count",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cut-tool-only-at-segment-start",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side cut form fires: cut inside <( )",
+        "empty-diff-side: both forms in one command -> 2 warnings",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cut-tool-awk-returns",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side cut form silent: awk -F'·' attached - correct split",
+        "empty-diff-side cut form silent: awk -F \"→\" after a space - correct split",
+        "empty-diff-side cut form silent: gawk -F with an accented letter - correct split",
+        "TOTAL: 270/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cut-delimiter-short-option-dropped",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side cut form fires: cut -d· attached",
+        "empty-diff-side cut form fires: cut -d '·' quoted after a space",
+        "empty-diff-side cut form fires: cut inside <( )",
+        "empty-diff-side cut form fires: cut after cd ;",
+        "empty-diff-side cut form fires: cut in a pipeline after grep",
+        "empty-diff-side: both forms in one command -> 2 warnings",
+        "hook: empty-diff-side fires 3 times in a row",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "TOTAL: 265/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-never-gives-empty-diff-side",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: gives empty-diff-side",
+        "hook: output is ASCII (empty-diff-side case)",
+        "hook: empty-diff-side fires 3 times in a row",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "diff-sides-without-process-substitution",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side diff form silent: diff of files without <(",
+        "empty-diff-side diff form silent: the word diff in a file name",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "diff-sides-grep-count-not-counted",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side diff form silent: diff <( ) with grep -c",
+        "empty-diff-side diff form silent: diff <( ) with grep -nc in a cluster",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-drop-only-matching-requirement",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking silent: -cE without -o",
+        "grep-o-backtracking silent: -nE without -o",
+        "grep-o-backtracking silent: -o of another tool, grep without -o",
+        "hook: -cE - grep-o-backtracking silent",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-drop-perl-exclusion",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking silent: -oP - PCRE",
+        "grep-o-backtracking silent: -o --perl-regexp",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-drop-bre-branch",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking corpus: BRE, -n -o separate",
+        "grep-o-backtracking corpus: BRE in double quotes, -o -i",
+        "grep-o-backtracking fires: BRE group (live corpus)",
+        "grep-o-backtracking silent: -o without -E: { is a literal in BRE",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-drop-ere-branch",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking corpus: -oiE over an archive file",
+        "grep-o-backtracking corpus: after sed |, -o -E",
+        "grep-o-backtracking corpus: after sed |, -oE",
+        "grep-o-backtracking corpus: -rn -o -E",
+        "grep-o-backtracking corpus: -rnoiE, | inside the pattern",
+        "grep-o-backtracking corpus: -o -E with angle brackets",
+        "grep-o-backtracking corpus: -n -o -E",
+        "grep-o-backtracking corpus: -rhoiE, | inside the pattern",
+        "grep-o-backtracking fires: N = 30 - threshold included",
+        "grep-o-backtracking fires: {1,50}",
+        "grep-o-backtracking fires: {,200}",
+        "grep-o-backtracking fires: class [^ ]{0,200}",
+        "grep-o-backtracking fires: --only-matching",
+        "grep-o-backtracking fires: flags after the pattern",
+        "grep-o-backtracking fires: egrep -o",
+        "grep-o-backtracking fires: inside $( )",
+        "grep-o-backtracking fires: inside $( ) without assignment",
+        "grep-o-backtracking fires: inside <( )",
+        "grep-o-backtracking fires: after cd &&",
+        "grep-o-backtracking fires: timeout prefix",
+        "grep-o-backtracking fires: second line of a multi-line command",
+        "grep-o-backtracking fires: line continuation \\ + newline",
+        "grep-o-backtracking fires: atom \\S",
+        "grep-o-backtracking fires: atom \\w",
+        "grep-o-backtracking fires: atom [[:alpha:]]",
+        "grep-o-backtracking fires: atom - group (.|x)",
+        "grep-o-backtracking fires: --extended-regexp",
+        "grep-o-backtracking fires: \\\" inside double quotes and |",
+        "grep-o-backtracking silent: -E with the BRE form: \\{ is a literal in ERE",
+        "grep-o-backtracking after an anchor, N=200 (accepted false positive)",
+        "grep-o-backtracking after an anchor, N=1500 (hang)",
+        "hook: gives grep-o-backtracking",
+        "hook: output is ASCII (grep-o case)",
+        "hook: grep-o-backtracking fires 3 times in a row",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 236/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-ignore-extended-flag",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking corpus: -oiE over an archive file",
+        "grep-o-backtracking corpus: after sed |, -o -E",
+        "grep-o-backtracking corpus: after sed |, -oE",
+        "grep-o-backtracking corpus: -rn -o -E",
+        "grep-o-backtracking corpus: -rnoiE, | inside the pattern",
+        "grep-o-backtracking corpus: -o -E with angle brackets",
+        "grep-o-backtracking corpus: -n -o -E",
+        "grep-o-backtracking corpus: -rhoiE, | inside the pattern",
+        "grep-o-backtracking fires: N = 30 - threshold included",
+        "grep-o-backtracking fires: {1,50}",
+        "grep-o-backtracking fires: {,200}",
+        "grep-o-backtracking fires: class [^ ]{0,200}",
+        "grep-o-backtracking fires: --only-matching",
+        "grep-o-backtracking fires: flags after the pattern",
+        "grep-o-backtracking fires: inside $( )",
+        "grep-o-backtracking fires: inside $( ) without assignment",
+        "grep-o-backtracking fires: inside <( )",
+        "grep-o-backtracking fires: after cd &&",
+        "grep-o-backtracking fires: timeout prefix",
+        "grep-o-backtracking fires: second line of a multi-line command",
+        "grep-o-backtracking fires: line continuation \\ + newline",
+        "grep-o-backtracking fires: atom \\S",
+        "grep-o-backtracking fires: atom \\w",
+        "grep-o-backtracking fires: atom [[:alpha:]]",
+        "grep-o-backtracking fires: atom - group (.|x)",
+        "grep-o-backtracking fires: \\\" inside double quotes and |",
+        "grep-o-backtracking silent: -E with the BRE form: \\{ is a literal in ERE",
+        "grep-o-backtracking after an anchor, N=200 (accepted false positive)",
+        "grep-o-backtracking after an anchor, N=1500 (hang)",
+        "hook: gives grep-o-backtracking",
+        "hook: output is ASCII (grep-o case)",
+        "hook: grep-o-backtracking fires 3 times in a row",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 238/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-narrow-atom-to-dot",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking fires: class [^ ]{0,200}",
+        "grep-o-backtracking fires: atom \\S",
+        "grep-o-backtracking fires: atom \\w",
+        "grep-o-backtracking fires: atom [[:alpha:]]",
+        "grep-o-backtracking fires: atom - group (.|x)",
+        "grep-o-backtracking fires: \\\" inside double quotes and |",
+        "TOTAL: 267/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-threshold-30-to-300",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking corpus: BRE, -n -o separate",
+        "grep-o-backtracking corpus: -rnoiE, | inside the pattern",
+        "grep-o-backtracking corpus: -rhoiE, | inside the pattern",
+        "grep-o-backtracking fires: N = 30 - threshold included",
+        "grep-o-backtracking fires: {1,50}",
+        "grep-o-backtracking fires: {,200}",
+        "grep-o-backtracking fires: class [^ ]{0,200}",
+        "grep-o-backtracking fires: --only-matching",
+        "grep-o-backtracking fires: flags after the pattern",
+        "grep-o-backtracking fires: egrep -o",
+        "grep-o-backtracking fires: inside $( )",
+        "grep-o-backtracking fires: inside $( ) without assignment",
+        "grep-o-backtracking fires: inside <( )",
+        "grep-o-backtracking fires: after cd &&",
+        "grep-o-backtracking fires: timeout prefix",
+        "grep-o-backtracking fires: second line of a multi-line command",
+        "grep-o-backtracking fires: line continuation \\ + newline",
+        "grep-o-backtracking fires: atom \\S",
+        "grep-o-backtracking fires: atom \\w",
+        "grep-o-backtracking fires: atom [[:alpha:]]",
+        "grep-o-backtracking fires: atom - group (.|x)",
+        "grep-o-backtracking fires: --extended-regexp",
+        "grep-o-backtracking fires: \\\" inside double quotes and |",
+        "grep-o-backtracking after an anchor, N=200 (accepted false positive)",
+        "hook: grep-o-backtracking fires 3 times in a row",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 245/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-threshold-off-by-one",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking fires: N = 30 - threshold included",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "tokenizer-quote-unaware",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking fires: atom - group (.|x)",
+        "grep-o-backtracking silent: commit message in quotes (-oE: the silence rests on the quotes)",
+        "grep-o-backtracking silent: echo with the word grep in quotes (-oE, grep is not the first word)",
+        "TOTAL: 270/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "tokenizer-segment-split-ignored",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking fires: second line of a multi-line command",
+        "grep-o-backtracking silent: repeat in a neighbouring segment (sed)",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-grep-anywhere-in-token",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking silent: a tool with grep in its name",
+        "grep-o-backtracking silent: a script with grep in its name",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-assignment-prefix-dropped",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking fires: inside $( )",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-long-only-matching-dropped",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking fires: --only-matching",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-never-gives-grep-o-backtracking",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: gives grep-o-backtracking",
+        "hook: output is ASCII (grep-o case)",
+        "hook: grep-o-backtracking fires 3 times in a row",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-grep-o-backtracking-ignores-budget",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "core-grep-o-failure-not-isolated",
+      "outcome": "COVERED",
+      "cases": [
+        "failure isolation: grep-o rule raises - pipe-exit-code stays",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "tokenizer-raise-on-unclosed-quote",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking speed: unclosed quote + 200 000 chars - under 1 s",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "pipe-exit-code-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "pipe-exit-code: grep | head inside an && chain",
+        "pipe-exit-code: grep | head inside an || chain",
+        "hook: grep | tail && echo $? gives pipe-exit-code",
+        "hook: same command - status-after-pipe suppressed by pipe-exit-code",
+        "hook: 5 status-after-pipe warnings do not silence pipe-exit-code",
+        "control: pipe-exit-code in the hook output without a failure",
+        "failure isolation: grep-o rule raises - pipe-exit-code stays",
+        "pipe-exit-code still works (analyze)",
+        "hook: Bash branch alive (pipe-exit-code)",
+        "analyze: status-after-pipe dropped when pipe-exit-code fires on the same command",
+        "--cmd: a firing command -> code 1 and the rule name",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 260/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "pipe-exit-code-ignores-or-chain",
+      "outcome": "COVERED",
+      "cases": [
+        "pipe-exit-code: grep | head inside an || chain",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "non-ascii-grep-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "non-ascii-grep: emoji in the grep pattern",
+        "non-ascii-grep: accented letter in the grep segment",
+        "non-ascii-grep and unmeasured-fallback together",
+        "hook: hookEventName is PostToolUse",
+        "hook: additionalContext carries the prefix",
+        "hook: shared budget - first 8 calls warn",
+        "hook: shared budget not affected - non-ascii-grep works",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 264/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "non-ascii-grep-whole-command-not-segment",
+      "outcome": "COVERED",
+      "cases": [
+        "silent: non-ASCII in a neighbouring segment",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "unmeasured-fallback-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "unmeasured-fallback: || echo prints an outcome claim",
+        "non-ascii-grep and unmeasured-fallback together",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "unmeasured-fallback-canon-ignored",
+      "outcome": "COVERED",
+      "cases": [
+        "silent: fallback says FAIL",
+        "silent: fallback says MISS",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "unmeasured-fallback-variable-not-exempt",
+      "outcome": "COVERED",
+      "cases": [
+        "silent: fallback prints a variable",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "msys-path-python-c-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "msys-path-python-c: /c/ path inside python -c",
+        "msys-path-python-c: python -c in a later pipeline segment",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "msys-path-python-c-drop-dash-c-condition",
+      "outcome": "COVERED",
+      "cases": [
+        "silent: python script with an MSYS path argument (not python -c)",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "http-write-status-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "http-write-status fires: curl -X PATCH",
+        "http-write-status fires: requests.put",
+        "http-write-status fires: httpx + method=POST",
+        "http-write-status fires: urllib + method='DELETE'",
+        "http-write-status accepted false positive: verb from a grep pattern",
+        "http-write-status accepted false positive: URL and verb in echo prose",
+        "http-write-status accepted false positive: commit message with the .post( form",
+        "http-write-status must fire: client after `cd X;`",
+        "http-write-status must fire: client on a new line",
+        "http-write-status must fire: prefix variable before the client",
+        "http-write-status must fire: client inside a for loop",
+        "http-write-status must fire: client in parentheses",
+        "http-write-status must fire: client after time",
+        "http-write-status must fire: client after export",
+        "http-write-status must fire: write in the second link of an && chain",
+        "http-write-status must fire: requests.post inline",
+        "http-write-status fires: client.post(...) via httpx",
+        "http-write-status fires: session.patch(...) inline",
+        "http-write-status still works (analyze)",
+        "http-write-status generalized: POST to any host fires",
+        "http-write-status generalized: write target in a variable fires",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 250/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "http-write-status-drop-client-condition",
+      "outcome": "COVERED",
+      "cases": [
+        "http-write-status silent: reading downloaded API docs",
+        "http-write-status silent: DELETE in SQL without a request",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "fixed-string-case-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "fixed-string-case: rg -c -F",
+        "fixed-string-case: grep -cF",
+        "fixed-string-case: rg --fixed-strings",
+        "fixed-string-case: fgrep (fixed by itself)",
+        "fixed-string-case: -F in the -rnF cluster",
+        "fixed-string-case: in a chain after cd",
+        "fixed-string-case known limit: -F inside quotes is caught",
+        "hook: gives fixed-string-case",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 263/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "fixed-string-case-short-i-flag-ignored",
+      "outcome": "COVERED",
+      "cases": [
+        "fixed-string-case silent: -iF",
+        "fixed-string-case silent: -F -i separate",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "fixed-string-case-fgrep-not-fixed",
+      "outcome": "COVERED",
+      "cases": [
+        "fixed-string-case: fgrep (fixed by itself)",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "find-msys-to-python-pipe-branch-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "find-msys-to-python: find | python",
+        "find-msys-to-python: through xargs",
+        "find-msys-to-python: xargs with flags",
+        "hook: gives find-msys-to-python",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 267/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "find-msys-to-python-redirect-branch-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "find-msys-to-python: redirect to a file, then python",
+        "find-msys-to-python: append redirect",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "find-msys-to-python-xargs-missed",
+      "outcome": "COVERED",
+      "cases": [
+        "find-msys-to-python: through xargs",
+        "find-msys-to-python: xargs with flags",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "status-after-pipe-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "status-after-pipe: | tail; echo $?",
+        "status-after-pipe: head branch",
+        "status-after-pipe: && separator",
+        "status-after-pipe: || separator",
+        "status-after-pipe: newline separator",
+        "status-after-pipe: rc=$? without echo",
+        "hook: same command with the shared budget spent gives status-after-pipe",
+        "hook: status-after-pipe fires 5 times in a session",
+        "hook: sixth status-after-pipe is silent (budget 5)",
+        "hook: 3 empty-diff-side warnings do not silence status-after-pipe",
+        "hook: 3 grep-o-backtracking warnings do not silence status-after-pipe",
+        "analyze: status-after-pipe kept when pipe-exit-code is silent",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 259/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "status-after-substitution-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "status-after-substitution: echo \"$(false) exit=$?\"",
+        "status-after-substitution: printf",
+        "hook: gives status-after-substitution",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 268/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "empty-diff-side-cut-form-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side cut form fires: cut -d· attached",
+        "empty-diff-side cut form fires: cut -d '·' quoted after a space",
+        "empty-diff-side cut form fires: cut --delimiter=\"→\"",
+        "empty-diff-side cut form fires: cut inside <( )",
+        "empty-diff-side cut form fires: cut after cd ;",
+        "empty-diff-side cut form fires: cut in a pipeline after grep",
+        "empty-diff-side: both forms in one command -> 2 warnings",
+        "hook: empty-diff-side fires 3 times in a row",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "TOTAL: 264/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "empty-diff-side-diff-form-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "empty-diff-side diff form fires: diff <( ) <( ) bare",
+        "empty-diff-side diff form fires: diff -u <( ) file",
+        "empty-diff-side diff form fires: diff after ;",
+        "empty-diff-side diff form fires: diff and echo rc",
+        "empty-diff-side: both forms in one command -> 2 warnings",
+        "TOTAL: 268/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-o-backtracking-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-o-backtracking corpus: -oiE over an archive file",
+        "grep-o-backtracking corpus: BRE, -n -o separate",
+        "grep-o-backtracking corpus: after sed |, -o -E",
+        "grep-o-backtracking corpus: after sed |, -oE",
+        "grep-o-backtracking corpus: BRE in double quotes, -o -i",
+        "grep-o-backtracking corpus: -rn -o -E",
+        "grep-o-backtracking corpus: -rnoiE, | inside the pattern",
+        "grep-o-backtracking corpus: -o -E with angle brackets",
+        "grep-o-backtracking corpus: -n -o -E",
+        "grep-o-backtracking corpus: -rhoiE, | inside the pattern",
+        "grep-o-backtracking fires: N = 30 - threshold included",
+        "grep-o-backtracking fires: {1,50}",
+        "grep-o-backtracking fires: {,200}",
+        "grep-o-backtracking fires: class [^ ]{0,200}",
+        "grep-o-backtracking fires: --only-matching",
+        "grep-o-backtracking fires: flags after the pattern",
+        "grep-o-backtracking fires: egrep -o",
+        "grep-o-backtracking fires: inside $( )",
+        "grep-o-backtracking fires: inside $( ) without assignment",
+        "grep-o-backtracking fires: inside <( )",
+        "grep-o-backtracking fires: after cd &&",
+        "grep-o-backtracking fires: timeout prefix",
+        "grep-o-backtracking fires: second line of a multi-line command",
+        "grep-o-backtracking fires: line continuation \\ + newline",
+        "grep-o-backtracking fires: atom \\S",
+        "grep-o-backtracking fires: atom \\w",
+        "grep-o-backtracking fires: atom [[:alpha:]]",
+        "grep-o-backtracking fires: atom - group (.|x)",
+        "grep-o-backtracking fires: BRE group (live corpus)",
+        "grep-o-backtracking fires: --extended-regexp",
+        "grep-o-backtracking fires: \\\" inside double quotes and |",
+        "grep-o-backtracking after an anchor, N=200 (accepted false positive)",
+        "grep-o-backtracking after an anchor, N=1500 (hang)",
+        "hook: gives grep-o-backtracking",
+        "hook: output is ASCII (grep-o case)",
+        "hook: grep-o-backtracking fires 3 times in a row",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "examples: 11 commands, every one fires a rule",
+        "examples: every rule of the core except encoding-crash-output has a command",
+        "TOTAL: 234/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "encoding-crash-output-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "encoding-crash-output: UnicodeEncodeError in stderr",
+        "encoding-crash-output: UnicodeDecodeError in stdout",
+        "encoding-crash-output: traceback cut by tail, last line only",
+        "encoding-crash-output: CRLF output",
+        "hook: gives encoding-crash-output from tool_response",
+        "hook: output is ASCII (encoding case)",
+        "--cmd true --stderr <crash file> -> code 1 and encoding-crash-output",
+        "--cmd true --stdout <crash file> -> code 1",
+        "TOTAL: 265/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "encoding-crash-output-ignores-stderr",
+      "outcome": "COVERED",
+      "cases": [
+        "encoding-crash-output: UnicodeEncodeError in stderr",
+        "--cmd true --stderr <crash file> -> code 1 and encoding-crash-output",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "encoding-crash-output-ignores-stdout",
+      "outcome": "COVERED",
+      "cases": [
+        "encoding-crash-output: UnicodeDecodeError in stdout",
+        "encoding-crash-output: traceback cut by tail, last line only",
+        "encoding-crash-output: CRLF output",
+        "hook: gives encoding-crash-output from tool_response",
+        "hook: output is ASCII (encoding case)",
+        "--cmd true --stdout <crash file> -> code 1",
+        "TOTAL: 267/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "core-ignores-output",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: gives encoding-crash-output from tool_response",
+        "hook: output is ASCII (encoding case)",
+        "--cmd true --stderr <crash file> -> code 1 and encoding-crash-output",
+        "--cmd true --stdout <crash file> -> code 1",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "core-status-after-pipe-not-dropped",
+      "outcome": "COVERED",
+      "cases": [
+        "analyze: status-after-pipe dropped when pipe-exit-code fires on the same command",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-link-uses-core-filter",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: same command with the shared budget spent gives status-after-pipe",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-ignores-tool-response",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: gives encoding-crash-output from tool_response",
+        "hook: output is ASCII (encoding case)",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-grep-event-ignored",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: Grep over a dirty directory - additionalContext with grep-tool-gitignore",
+        "hook: Grep event spends only the grep budget",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-bash-event-ignored",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: hookEventName is PostToolUse",
+        "hook: additionalContext carries the prefix",
+        "hook: shared budget - first 8 calls warn",
+        "hook: grep | tail && echo $? gives pipe-exit-code",
+        "hook: same command - status-after-pipe suppressed by pipe-exit-code",
+        "hook: same command with the shared budget spent gives status-after-pipe",
+        "hook: status-after-pipe fires 5 times in a session",
+        "hook: sixth status-after-pipe is silent (budget 5)",
+        "hook: 5 status-after-pipe warnings do not silence pipe-exit-code",
+        "hook: gives status-after-substitution",
+        "hook: gives encoding-crash-output from tool_response",
+        "hook: output is ASCII (encoding case)",
+        "hook: gives empty-diff-side",
+        "hook: output is ASCII (empty-diff-side case)",
+        "hook: empty-diff-side fires 3 times in a row",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "hook: 3 empty-diff-side warnings do not silence status-after-pipe",
+        "hook: gives grep-o-backtracking",
+        "hook: output is ASCII (grep-o case)",
+        "hook: grep-o-backtracking fires 3 times in a row",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "hook: 3 grep-o-backtracking warnings do not silence status-after-pipe",
+        "control: pipe-exit-code in the hook output without a failure",
+        "failure isolation: grep-o rule raises - pipe-exit-code stays",
+        "hook: shared budget not affected - non-ascii-grep works",
+        "hook: Bash branch alive (pipe-exit-code)",
+        "hook: gives fixed-string-case",
+        "hook: gives find-msys-to-python",
+        "TOTAL: 245/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-tool-gitignore-disabled",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-tool-gitignore fires: directory with a gitignored file",
+        "grep-tool-gitignore fires: no path - cwd is used",
+        "grep-tool-gitignore fires: relative path '.' against cwd",
+        "grep-tool-gitignore accepted false positive: ignored directory passed explicitly",
+        "hook: Grep over a dirty directory - additionalContext with grep-tool-gitignore",
+        "hook: Grep event spends only the grep budget",
+        "TOTAL: 267/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-tool-gitignore-fires-on-any-directory",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-tool-gitignore silent: directory without gitignored files",
+        "grep-tool-gitignore silent: relative clean directory against cwd",
+        "grep-tool-gitignore silent: directory outside a git repository",
+        "hook: Grep over a clean directory - silent, exit 0",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-tool-gitignore-relative-path-not-from-cwd",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-tool-gitignore fires: relative path '.' against cwd",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "grep-tool-gitignore-cwd-fallback-dropped",
+      "outcome": "COVERED",
+      "cases": [
+        "grep-tool-gitignore fires: no path - cwd is used",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-not-fail-open",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: broken JSON on stdin is silent",
+        "hook: not JSON at all - exit 0, empty",
+        "hook: broken JSON - silent, exit 0 (grep section)",
+        "TOTAL: 270/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-silent-exit-nonzero",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: non-Bash event (Read) is silent",
+        "hook: clean command gives empty output and exit 0",
+        "hook: event without tool_response, no traceback",
+        "hook: tool_response as a string, no traceback and no encoding-crash-output",
+        "hook: tool_response None, no traceback",
+        "hook: ASCII delimiter - empty-diff-side silent",
+        "hook: -cE - grep-o-backtracking silent",
+        "hook: Grep over a clean directory - silent, exit 0",
+        "hook: neither Grep nor Bash - silent",
+        "TOTAL: 264/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-shared-budget-ignored",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: shared budget - call 9 is silent",
+        "hook: same command with the shared budget spent gives status-after-pipe",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-own-budgets-ignored",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: sixth status-after-pipe is silent (budget 5)",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "hook: http-write-status budget spent - silent",
+        "TOTAL: 269/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "hook-grep-budget-ignored",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: Grep event spends only the grep budget",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "budget-off-by-one",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: shared budget - call 9 is silent",
+        "hook: same command with the shared budget spent gives status-after-pipe",
+        "hook: sixth status-after-pipe is silent (budget 5)",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "grep budget 5: five True, sixth False",
+        "TOTAL: 267/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "budget-count-not-advanced",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: shared budget - call 9 is silent",
+        "hook: sixth status-after-pipe is silent (budget 5)",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "hook: http-write-status budget spent - silent",
+        "grep budget 5: five True, sixth False",
+        "TOTAL: 267/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "budget-shared-across-sessions",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: shared budget - first 8 calls warn",
+        "hook: no budget file without a warning",
+        "hook: grep | tail && echo $? gives pipe-exit-code",
+        "hook: same command - status-after-pipe suppressed by pipe-exit-code",
+        "hook: status-after-pipe fires 5 times in a session",
+        "hook: sixth status-after-pipe is silent (budget 5)",
+        "hook: 5 status-after-pipe warnings do not silence pipe-exit-code",
+        "hook: empty-diff-side fires 3 times in a row",
+        "hook: fourth empty-diff-side is silent (budget 3)",
+        "hook: 3 empty-diff-side warnings do not silence status-after-pipe",
+        "hook: grep-o-backtracking fires 3 times in a row",
+        "hook: fourth grep-o-backtracking is silent (budget 3)",
+        "hook: 3 grep-o-backtracking warnings do not silence status-after-pipe",
+        "hook: shared budget not affected - non-ascii-grep works",
+        "hook: Grep over a dirty directory - additionalContext with grep-tool-gitignore",
+        "hook: Bash branch alive (pipe-exit-code)",
+        "hook: Grep event spends only the grep budget",
+        "budget files use their own prefix",
+        "TOTAL: 255/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "budget-prefix-shortened",
+      "outcome": "COVERED",
+      "cases": [
+        "budget files use their own prefix",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "budget-shared-raised",
+      "outcome": "COVERED",
+      "cases": [
+        "budgets are pinned: shared 8, own 5 or 3",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "budget-http-write-status-raised",
+      "outcome": "COVERED",
+      "cases": [
+        "hook: http-write-status budget spent - silent",
+        "budgets are pinned: shared 8, own 5 or 3",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cli-exit-always-0",
+      "outcome": "COVERED",
+      "cases": [
+        "--cmd: a firing command -> code 1 and the rule name",
+        "--cmd true --stderr <crash file> -> code 1 and encoding-crash-output",
+        "--cmd true --stdout <crash file> -> code 1",
+        "TOTAL: 270/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cli-exit-always-1",
+      "outcome": "COVERED",
+      "cases": [
+        "--cmd: a clean command -> code 0 and nothing printed",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cli-unreadable-output-file-not-code-2",
+      "outcome": "COVERED",
+      "cases": [
+        "--stderr with a missing file -> code 2",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cli-output-files-not-read",
+      "outcome": "COVERED",
+      "cases": [
+        "--cmd true --stderr <crash file> -> code 1 and encoding-crash-output",
+        "--cmd true --stdout <crash file> -> code 1",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cli-output-not-passed",
+      "outcome": "COVERED",
+      "cases": [
+        "--cmd true --stderr <crash file> -> code 1 and encoding-crash-output",
+        "--cmd true --stdout <crash file> -> code 1",
+        "TOTAL: 271/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cli-missing-entry-not-an-error",
+      "outcome": "COVERED",
+      "cases": [
+        "no entry point -> code 2",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    },
+    {
+      "name": "cli-hook-accepts-output-files",
+      "outcome": "COVERED",
+      "cases": [
+        "--hook with --stdout -> code 2",
+        "TOTAL: 272/273 · checks inspected 273"
+      ],
+      "detail": "exit=1"
+    }
+  ]
+}
