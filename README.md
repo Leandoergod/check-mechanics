@@ -53,6 +53,39 @@ tool result, and with nothing else: it never blocks, and any failure ends in a s
 (fail-open). Warnings have budgets per session (see Limits): four rules share one budget and every
 other rule has its own, so a noisy rule does not silence the rules outside its budget.
 
+## Install as a Claude Code plugin
+
+The repository is also a Claude Code plugin with its own marketplace. In a Claude Code session:
+
+```
+/plugin marketplace add Leandoergod/check-mechanics
+/plugin install check-mechanics@check-mechanics
+```
+
+In a session, `/plugin install` opens the plugin's details in the `/plugin` panel, where the install
+itself happens. From a shell:
+
+```
+claude plugin marketplace add Leandoergod/check-mechanics
+claude plugin install check-mechanics@check-mechanics
+```
+
+What gets installed is one hook on the results of Bash and Grep calls (`hooks/hooks.json`), with the
+same two matchers as `hooks.example.json`. It runs `python3 check_mechanics.py --hook` from the plugin
+folder. On a Grep call it runs `git ls-files` in the searched folder; it does not touch the network;
+the budget counters of its warnings live in the OS temp folder.
+
+Requirement: `python3` on PATH. On Windows that is the `python3` command of the Python install
+manager.
+
+If `python3` is not on PATH, Claude Code shows a hook failure line (`hook failed ... Executable not
+found`); it does not get in the way of work.
+
+The manual path stays: `hooks.example.json` and the command line, as in Quick start. With the plugin
+installed, remove the entries of `hooks.example.json` from `settings.json`: otherwise the hook runs
+twice and spends the shared warning budgets twice as fast, because both copies use the same budget
+files (the prefix `check-mechanics-budget-` and the `session_id`).
+
 ## Example output
 
 Three commands from `examples/` and one clean command, run in a shell:

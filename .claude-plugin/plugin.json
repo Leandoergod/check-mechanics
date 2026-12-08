@@ -1,0 +1,14 @@
+{
+  "name": "check-mechanics",
+  "displayName": "Check Mechanics",
+  "version": "1.0.0",
+  "description": "Flags shell commands whose own result may be unreliable: 13 rules, a command line and a Claude Code hook.",
+  "author": {
+    "name": "Oleg Mashkarin",
+    "url": "https://github.com/Leandoergod"
+  },
+  "homepage": "https://github.com/Leandoergod/check-mechanics",
+  "repository": "https://github.com/Leandoergod/check-mechanics",
+  "license": "MIT",
+  "keywords": ["bash", "claude-code", "cli", "python", "shell"]
+}

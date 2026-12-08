@@ -1,0 +1,8 @@
+{
+  "name": "check-mechanics",
+  "description": "Flags shell commands whose own result may be unreliable: 13 rules, a command line and a Claude Code hook.",
+  "owner": { "name": "Oleg Mashkarin" },
+  "plugins": [
+    { "name": "check-mechanics", "source": "./" }
+  ]
+}
